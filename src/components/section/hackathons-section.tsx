@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { DATA } from "@/data/resume";
 import { Timeline, TimelineItem, TimelineConnectItem } from "@/components/timeline";
+import { Briefcase } from "lucide-react";
 
 export default function HackathonsSection() {
   return (
@@ -28,7 +29,9 @@ export default function HackathonsSection() {
                     className="size-10 bg-card z-10 shrink-0 overflow-hidden p-1 border rounded-full shadow ring-2 ring-border object-contain flex-none"
                   />
                 ) : (
-                  <div className="size-10 bg-card z-10 shrink-0 overflow-hidden p-1 border rounded-full shadow ring-2 ring-border flex-none" />
+                  <div className="size-10 bg-card z-10 shrink-0 overflow-hidden p-1 border rounded-full shadow ring-2 ring-border flex items-center justify-center text-muted-foreground flex-none">
+                    <Briefcase className="size-4" aria-hidden />
+                  </div>
                 )}
               </TimelineConnectItem>
               <div className="flex flex-1 flex-col justify-start gap-2 min-w-0">
@@ -45,6 +48,15 @@ export default function HackathonsSection() {
                   <p className="text-sm text-muted-foreground leading-relaxed wrap-break-word">
                     {hackathon.description}
                   </p>
+                )}
+                {hackathon.highlights && hackathon.highlights.length > 0 && (
+                  <ul className="list-disc pl-4 space-y-1 text-sm text-muted-foreground leading-relaxed">
+                    {hackathon.highlights.map((item, idx) => (
+                      <li key={idx} className="wrap-break-word">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {hackathon.links && hackathon.links.length > 0 && (
                   <div className="mt-1 flex flex-row flex-wrap items-start gap-2">

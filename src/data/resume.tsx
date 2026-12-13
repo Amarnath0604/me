@@ -6,16 +6,31 @@ import { Typescript } from "@/components/ui/svgs/typescript";
 import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Docker } from "@/components/ui/svgs/docker";
 
+export interface WorkHistoryItem {
+  title: string;
+  dates: string;
+  location?: string;
+  description: string;
+  highlights?: readonly string[];
+  image?: string;
+  links?: readonly {
+    title: string;
+    icon: React.ReactNode;
+    href: string;
+  }[];
+}
+
 export const DATA = {
   name: "Amar",
+  fullName: "Amanalingeswaran R",
   initials: "A",
-  url: "https://dillion.io",
+  url: "https://amarnath-r.netlify.app",
   location: "Chennai, India",
   locationLink: "",
   description:
-    "Software Engineer turned Entrepreneur. I love building things and helping people.",
+    "Frontend Developer with 4.5+ years of experience building scalable, responsive web applications using React.js, JavaScript & TypeScript.",
   summary:
-    "At the end of 2022, I quit my job as a software engineer to go fulltime into building and scaling my own SaaS businesses. In the past, [I pursued a double degree in computer science and business](/#education), [interned at big tech companies in Silicon Valley](https://www.youtube.com/watch?v=d-LJ2e5qKdE), and [competed in over 21 hackathons for fun](/#hackathons). I also had the pleasure of being a part of the first ever in-person cohort of buildspace called [buildspace sf1](https://buildspace.so/sf1).",
+    "Frontend Developer with 4.5+ years of experience in developing scalable, responsive web applications using React.js, JavaScript, TypeScript, and modern frontend frameworks. Skilled in building reusable components, optimizing application performance (90+ Lighthouse scores), and ensuring accessibility. Proven ability to collaborate in Agile environments and deliver user-centric solutions across telehealth platforms, real-time analytics dashboards, and React-based POS systems.",
   avatarUrl: "/me.png",
   skills: [
     { name: "React", icon: ReactLight },
@@ -34,134 +49,94 @@ export const DATA = {
     social: {
       GitHub: {
         name: "GitHub",
-        url: "https://github.com/Amarnath0604",
+        url: "https://github.com/Amarnath0604/",
         icon: Icons.github,
         navbar: true,
       },
-
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/amarnath9451/",
+        url: "https://linkedin.com/in/amarnath9451/",
         icon: Icons.linkedin,
-
         navbar: true,
       },
       X: {
         name: "X",
         url: "",
         icon: Icons.x,
-
-        navbar: true,
+        navbar: false,
       },
       Youtube: {
         name: "Youtube",
         url: "",
         icon: Icons.youtube,
-        navbar: true,
+        navbar: false,
       },
       email: {
         name: "Send Email",
-        url: "#",
+        url: "mailto:amarnathravi33@gmail.com",
         icon: Icons.email,
-
-        navbar: false,
+        navbar: true,
       },
     },
   },
 
   work: [
     {
-      company: "Atomic Finance",
-      href: "https://atomic.finance",
+      company: "Humworld Services",
+      href: "",
       badges: [],
-      location: "Remote",
-      title: "Bitcoin Protocol Engineer",
-      logoUrl: "/atomic.png",
-      start: "May 2021",
-      end: "Oct 2022",
+      location: "Chennai, India",
+      title: "Web Developer",
+      logoUrl: "",
+      start: "Mar 2025",
+      end: "Present",
       description:
-        "Implemented the Bitcoin discreet log contract (DLC) protocol specifications as an open source Typescript SDK. Dockerized all microservices and setup production kubernetes cluster. Architected a data lake using AWS S3 and Athena for historical backtesting of bitcoin trading strategies. Built a mobile app using react native and typescript.",
+        "Developed and enhanced telehealth applications using React.js, JavaScript, TypeScript, and REST APIs with Amazon Chime SDK video consultations, achieving 90+ Lighthouse performance scores and 30% faster load performance.",
     },
     {
-      company: "Shopify",
+      company: "ZED Digital",
       badges: [],
-      href: "https://shopify.com",
-      location: "Remote",
-      title: "Software Engineer",
-      logoUrl: "/shopify.svg",
-      start: "January 2021",
-      end: "April 2021",
+      href: "",
+      location: "",
+      title: "Web Developer",
+      logoUrl: "",
+      start: "May 2022",
+      end: "Mar 2025",
       description:
-        "Implemented a custom Kubernetes controller in Go to automate the deployment of MySQL and ProxySQL custom resources in order to enable 2,000+ internal developers to instantly deploy their app databases to production. Wrote several scripts in Go to automate MySQL database failovers while maintaining master-slave replication topologies and keeping Zookeeper nodes consistent with changes.",
+        "Built scalable React.js web applications, admin portals, real-time analytics dashboards, POS solutions, and WordPress/WooCommerce platforms with 2FA, RBAC, and CI/CD deployments.",
     },
     {
-      company: "Nvidia",
-      href: "https://nvidia.com/",
+      company: "ZED Digital",
+      href: "",
       badges: [],
-      location: "Santa Clara, CA",
-      title: "Software Engineer",
-      logoUrl: "/nvidia.png",
-      start: "January 2020",
-      end: "April 2020",
+      location: "",
+      title: "Web Developer Intern",
+      logoUrl: "",
+      start: "Oct 2021",
+      end: "Apr 2022",
       description:
-        "Architected and wrote the entire MVP of the GeForce Now Cloud Gaming internal admin and A/B testing dashboard using React, Redux, TypeScript, and Python.",
-    },
-    {
-      company: "Splunk",
-      href: "https://splunk.com",
-      badges: [],
-      location: "San Jose, CA",
-      title: "Software Engineer",
-      logoUrl: "/splunk.svg",
-      start: "January 2019",
-      end: "April 2019",
-      description:
-        "Co-developed a prototype iOS app with another intern in Swift for the new Splunk Phantom security orchestration product (later publicly demoed and launched at .conf annual conference in Las Vegas). Implemented a realtime service for the iOS app in Django (Python) and C++; serialized data using protobufs transmitted over gRPC resulting in an approximate 500% increase in data throughput.",
-    },
-    {
-      company: "Lime",
-      href: "https://li.me/",
-      badges: [],
-      location: "San Francisco, CA",
-      title: "Software Engineer",
-      logoUrl: "/lime.svg",
-      start: "January 2018",
-      end: "April 2018",
-      description:
-        "Proposed and implemented an internal ruby API for sending/receiving commands to scooters over LTE networks. Developed a fully automated bike firmware update system to handle asynchronous firmware updates of over 100,000+ scooters worldwide, and provide progress reports in real-time using React, Ruby on Rails, PostgreSQL and AWS EC2 saving hundreds of developer hours.",
-    },
-    {
-      company: "Mitre Media",
-      href: "https://mitremedia.com/",
-      badges: [],
-      location: "Toronto, ON",
-      title: "Software Engineer",
-      logoUrl: "/mitremedia.png",
-      start: "May 2017",
-      end: "August 2017",
-      description:
-        "Designed and implemented a robust password encryption and browser cookie storage system in Ruby on Rails. Leveraged the Yahoo finance API to develop the dividend.com equity screener",
+        "Assisted in developing and maintaining WordPress and WooCommerce websites, responsive designs, hosting management, SSL/DNS configuration, and performance optimization.",
     },
   ],
   education: [
     {
-      school: "Sri Krishna College of Technology",
-      degree: "Computer Science Engineering (CSE) -- 7.8 CGPA",
-      logoUrl: "/waterloo.png",
-      start: "2018",
-      end: "2022",
+      school: "Sri Krishna College of Technology, Coimbatore",
+      degree: "Bachelor of Engineering in Computer Science — CGPA 7.8",
+      logoUrl: "",
+      start: "Aug 2018",
+      end: "May 2022",
     },
     {
       school: "Rajalakshmi Genguswami Matric Hr Sec School",
-      degree: "HSC (State Board) -- 78.5%",
-      logoUrl: "/laurier.png",
+      degree: "HSC (State Board) — 78.5%",
+      logoUrl: "",
       start: "2016",
       end: "2018",
     },
     {
       school: "Akshaya Academy CBSE School",
-      degree: "Grade 10 (CSSE) -- 9.4 CGPA",
-      logoUrl: "/ib.png",
+      degree: "Grade 10 (CBSE) — 9.4 CGPA",
+      logoUrl: "",
       start: "",
       end: "2016",
     },
@@ -293,68 +268,51 @@ export const DATA = {
   hackathons: [
     {
       title: "Web Developer @ Humworld Services",
-      dates: "March 2025 - Present",
-      location: "Chennai, India",
+      dates: "Mar 2025 - Present",
+      location: "",
       description:
-        "Developed a web application which aggregates social media data regarding cryptocurrencies and predicts future prices.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/developer-week.jpg",
-      links: [
-        {
-          title: "Github",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/cryptotrends/cryptotrends",
-        },
+        "Building and scaling telehealth applications using React.js, TypeScript, and Amazon Chime SDK.",
+      highlights: [
+        "Developed and enhanced telehealth applications using React.js, JavaScript, TypeScript, and REST APIs, delivering secure patient workflows, encounter summaries, SOAP notes, and provider-facing features.",
+        "Led the migration of legacy JavaScript modules to React.js, building reusable components and custom hooks using component-based architecture and clean code principles.",
+        "Integrated Amazon Chime SDK to enable secure real-time video consultations, virtual appointments, and seamless communication for healthcare providers and patients.",
+        "Improved application performance by 30% using Lighthouse, code splitting, lazy loading, memoization, and bundle optimization, achieving 90+ Lighthouse performance scores across key modules.",
+        "Refactored legacy code following SOLID, DRY, and clean coding practices, reducing technical debt, improving maintainability, and accelerating feature development by 25%.",
+        "Performed code reviews, mentored junior developers, contributed to frontend architecture, and collaborated in Agile/Scrum teams using Git, CI/CD, and best practices.",
       ],
+      image: "",
+      links: [],
     },
     {
-      title: "Web Developer @ Closerlook Software Solutions",
-      dates: "May 2022 - March 2025",
-      location: "Coimbatore, India",
+      title: "Web Developer @ ZED Digital",
+      dates: "May 2022 - Mar 2025",
+      location: "",
       description:
-        "Developed a mobile application which allocates a daily carbon emission allowance to users to move towards a sustainable environment.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/hack-davis.png",
-      win: "Best Data Hack",
-      mlh: "https://s3.amazonaws.com/logged-assets/trust-badge/2018/white.svg",
-      links: [
-        {
-          title: "Devpost",
-          icon: <Icons.globe className="h-4 w-4" />,
-          href: "https://devpost.com/software/my6footprint",
-        },
-        {
-          title: "ML",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/my6footprint-machine-learning",
-        },
-        {
-          title: "iOS",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/CarbonWallet",
-        },
-        {
-          title: "Server",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/Wallet6/wallet6-server",
-        },
+        "Engineered React.js web applications, analytics dashboards, POS solutions, and WordPress/WooCommerce sites.",
+      highlights: [
+        "Developed scalable web applications, admin portals, and reusable UI components using React.js, JavaScript, HTML5, CSS3, and REST APIs.",
+        "Built configuration management tools and CRUD-based workflows, enabling seamless integration between frontend applications and backend services.",
+        "Developed real-time analytics dashboards and React-based POS solutions for reporting, inventory tracking, and business operations.",
+        "Implemented secure authentication and authorization mechanisms, including Two-Factor Authentication (2FA), access token management, and role-based access control.",
+        "Collaborated with cross-functional teams in Agile/Scrum environments and managed deployments using Git, Bitbucket, and Netlify.",
+        "Developed and maintained WordPress/WooCommerce websites with custom PHP functionality, payment integrations, accessibility compliance, performance optimization, and website migrations.",
       ],
+      image: "",
+      links: [],
     },
     {
-      title: "Web Developer Intern @ Closerlook Software Solutions",
-      dates: "October 13th - 15th, 2017",
-      location: "Waterloo, Ontario",
+      title: "Web Developer Intern @ ZED Digital",
+      dates: "Oct 2021 - Apr 2022",
+      location: "",
       description:
-        "Developed a blockchain application for doctors and pharmacists to perform trustless transactions and prevent overdosage in patients.",
-      image:
-        "https://pub-83c5db439b40468498f97946200806f7.r2.dev/hackline/eth-waterloo.png",
-      links: [
-        {
-          title: "Organization",
-          icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/ethdocnet",
-        },
+        "Supported WordPress/WooCommerce development, responsive UI updates, deployments, and performance tuning.",
+      highlights: [
+        "Assisted in developing and maintaining WordPress websites, implementing responsive designs, content updates, and plugin customizations.",
+        "Supported website deployment, hosting management, SSL installation, DNS configuration, and performance optimization activities.",
+        "Collaborated with senior developers on WooCommerce enhancements, website migrations, bug fixes, and client support requests.",
       ],
+      image: "",
+      links: [],
     },
-  ],
+  ] as readonly WorkHistoryItem[],
 } as const;
