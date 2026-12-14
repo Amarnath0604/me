@@ -1,31 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown, Check } from "lucide-react";
+import React from "react";
+import { ArrowUpRight, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { SAWAD_DATA } from "@/data/sawad";
 import { SectionReveal, SectionHeading } from "./MotionPrimitives";
 
 export function ContactSection() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [budget, setBudget] = useState("");
-  const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !email.trim() || !budget || !message.trim()) return;
-    setSubmitted(true);
-    setName("");
-    setEmail("");
-    setBudget("");
-    setMessage("");
-  };
-
   return (
     <SectionReveal
       id="contact"
-      className="w-full flex flex-col items-start gap-[20px] min-[810px]:gap-[40px] pt-[80px] min-[810px]:pt-[90px] min-[1080px]:pt-[120px]"
+      className="w-full flex flex-col items-start gap-[28px] pt-[80px] min-[810px]:pt-[90px] min-[1080px]:pt-[120px]"
     >
       <div className="w-full flex flex-col gap-3">
         <SectionHeading
@@ -33,123 +17,88 @@ export function ContactSection() {
           top={SAWAD_DATA.contact.headingTop}
           muted={SAWAD_DATA.contact.headingMuted}
         />
-        <p className="text-[15px] text-[#998f8f] text-center min-[1080px]:text-left">
-          Reach out directly at{" "}
-          <a
-            href={`mailto:${SAWAD_DATA.profile.email}`}
-            className="text-white hover:text-[#f46c38] underline underline-offset-4 transition-colors"
-          >
-            {SAWAD_DATA.profile.email}
-          </a>{" "}
-          or{" "}
-          <a
-            href={`tel:${SAWAD_DATA.profile.phone.replace(/\s+/g, "")}`}
-            className="text-white hover:text-[#f46c38] underline underline-offset-4 transition-colors"
-          >
-            {SAWAD_DATA.profile.phone}
-          </a>
-          .
+        <p className="text-[16px] leading-[150%] text-[#998f8f] text-center min-[1080px]:text-left max-w-[520px]">
+          Open to frontend engineering opportunities and collaborative React.js / TypeScript projects. Feel free to reach out directly.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="w-full flex flex-col gap-[20px]">
-        <div className="w-full flex flex-col min-[810px]:flex-row items-center gap-[20px]">
-          <label className="w-full min-[810px]:flex-1 flex flex-col gap-[10px]">
-            <span className="text-[12px] font-medium text-[#888888]">Name</span>
-            <input
-              type="text"
-              name="Name"
-              required
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
-              placeholder="Your Name"
-              className="w-full h-[40px] px-[12px] rounded-[8px] bg-[rgba(182,180,189,0.2)] text-[14px] text-white placeholder:text-[#999999] border border-transparent focus:border-[#f46c38] focus:outline-none transition-colors"
-            />
-          </label>
-
-          <label className="w-full min-[810px]:flex-1 flex flex-col gap-[10px]">
-            <span className="text-[12px] font-medium text-[#888888]">Email</span>
-            <input
-              type="email"
-              name="Email"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
-              placeholder="Your@email.com"
-              className="w-full h-[40px] px-[12px] rounded-[8px] bg-[rgba(182,180,189,0.2)] text-[14px] text-white placeholder:text-[#999999] border border-transparent focus:border-[#f46c38] focus:outline-none transition-colors"
-            />
-          </label>
-        </div>
-
-        <label className="w-full flex flex-col gap-[10px]">
-          <span className="text-[12px] font-medium text-[#888888] font-[Inter,sans-serif]">
-            Inquiry Type
-          </span>
-          <div className="relative w-full">
-            <select
-              name="Budget"
-              required
-              value={budget}
-              onChange={(e) => {
-                setBudget(e.target.value);
-                if (submitted) setSubmitted(false);
-              }}
-              className={`w-full h-[40px] px-[12px] pr-[36px] rounded-[10px] bg-[rgba(182,180,189,0.2)] text-[14px] appearance-none border border-transparent focus:border-[#f46c38] focus:outline-none transition-colors ${
-                budget ? "text-white" : "text-[#999999]"
-              }`}
-            >
-              <option value="" disabled className="text-black/40">
-                Select…
-              </option>
-              {SAWAD_DATA.contact.budgets.map((b) => (
-                <option key={b} value={b} className="text-black">
-                  {b}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none w-[16px] h-[16px] text-[#999999] absolute right-[12px] top-1/2 -translate-y-1/2"
-              strokeWidth={1.75}
-            />
-          </div>
-        </label>
-
-        <label className="w-full flex flex-col gap-[10px]">
-          <span className="text-[12px] text-[#998f8f]">Message</span>
-          <textarea
-            name="Message"
-            required
-            value={message}
-            onChange={(e) => {
-              setMessage(e.target.value);
-              if (submitted) setSubmitted(false);
-            }}
-            placeholder="Message"
-            rows={4}
-            className="w-full min-h-[100px] p-[12px] rounded-[8px] bg-[rgba(182,180,189,0.2)] text-[14px] text-white placeholder:text-[#999999] border border-transparent focus:border-[#f46c38] focus:outline-none transition-colors resize-y"
-          />
-        </label>
-
-        <button
-          type="submit"
-          className="w-full h-[40px] rounded-[8px] bg-[#f46c38] hover:bg-[#e25d2b] active:scale-[0.99] text-white text-[14px] font-semibold font-[Inter,sans-serif] flex items-center justify-center gap-2 transition-all cursor-pointer"
+      <div className="w-full grid grid-cols-1 min-[810px]:grid-cols-2 gap-3">
+        <a
+          href={`mailto:${SAWAD_DATA.profile.email}`}
+          className="group flex items-center justify-between gap-3 rounded-[14px] border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-[#f46c38]/50 p-4 transition-all duration-200"
         >
-          {submitted ? (
-            <>
-              <Check className="w-4 h-4" />
-              Message Sent
-            </>
-          ) : (
-            "Submit"
-          )}
-        </button>
-      </form>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-[8px] bg-[#f46c38]/15 text-[#f46c38] flex items-center justify-center flex-none">
+              <Mail className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[12px] uppercase tracking-wider text-[#998f8f]">Email</p>
+              <p className="text-[14px] font-medium text-white truncate">
+                {SAWAD_DATA.profile.email}
+              </p>
+            </div>
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-[#f46c38] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-none" />
+        </a>
+
+        <a
+          href={`tel:${SAWAD_DATA.profile.phone.replace(/\s+/g, "")}`}
+          className="group flex items-center justify-between gap-3 rounded-[14px] border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-[#c5ff41]/50 p-4 transition-all duration-200"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-[8px] bg-[#c5ff41]/15 text-[#c5ff41] flex items-center justify-center flex-none">
+              <Phone className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[12px] uppercase tracking-wider text-[#998f8f]">Phone</p>
+              <p className="text-[14px] font-medium text-white truncate">
+                {SAWAD_DATA.profile.phone}
+              </p>
+            </div>
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-[#c5ff41] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-none" />
+        </a>
+
+        <a
+          href={SAWAD_DATA.footer.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center justify-between gap-3 rounded-[14px] border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 p-4 transition-all duration-200"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-[8px] bg-white/[0.08] text-white flex items-center justify-center flex-none">
+              <Linkedin className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[12px] uppercase tracking-wider text-[#998f8f]">LinkedIn</p>
+              <p className="text-[14px] font-medium text-white truncate">
+                /in/amarnath9451
+              </p>
+            </div>
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-[#f46c38] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-none" />
+        </a>
+
+        <a
+          href={SAWAD_DATA.footer.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center justify-between gap-3 rounded-[14px] border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20 p-4 transition-all duration-200"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-[8px] bg-white/[0.08] text-white flex items-center justify-center flex-none">
+              <Github className="w-5 h-5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[12px] uppercase tracking-wider text-[#998f8f]">GitHub</p>
+              <p className="text-[14px] font-medium text-white truncate">
+                /Amarnath0604
+              </p>
+            </div>
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-[#f46c38] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-none" />
+        </a>
+      </div>
     </SectionReveal>
   );
 }

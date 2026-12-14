@@ -5,6 +5,28 @@ import { ArrowUpRight, Building2, Calendar } from "lucide-react";
 import { SAWAD_DATA } from "@/data/sawad";
 import { SectionReveal, SectionHeading } from "./MotionPrimitives";
 
+const METRIC_REGEX = /(\b\d+(?:\.\d+)?[%+]|\b2FA\b)/g;
+
+function HighlightedText({ text }: { text: string }) {
+  const parts = text.split(METRIC_REGEX);
+  return (
+    <>
+      {parts.map((part, idx) =>
+        idx % 2 === 1 ? (
+          <span
+            key={idx}
+            className="inline-block font-semibold text-[#c5ff41] bg-[#c5ff41]/10 border border-[#c5ff41]/25 rounded-[5px] px-1.5 py-0.2 mx-0.5 tabular-nums"
+          >
+            {part}
+          </span>
+        ) : (
+          <React.Fragment key={idx}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
+
 export function ExperienceSection({ isTopPage = false }: { isTopPage?: boolean }) {
   return (
     <SectionReveal
@@ -48,7 +70,7 @@ export function ExperienceSection({ isTopPage = false }: { isTopPage?: boolean }
                   rel="noopener noreferrer"
                   className="block rounded-[16px] p-4 sm:p-5 -mt-1 border border-white/[0.06] bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/[0.12] transition-all duration-200"
                 >
-                  <div className="flex flex-col gap-3">
+                  <div className="flex flex-col gap-3.5">
                     {/* Header: Company & Period */}
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="flex flex-col gap-1">
@@ -72,14 +94,35 @@ export function ExperienceSection({ isTopPage = false }: { isTopPage?: boolean }
                       </div>
                     </div>
 
-                    {/* Summary & Highlights */}
+                    {/* Highlighted Impact Numbers */}
+                    {job.metrics && job.metrics.length > 0 && (
+                      <div className="grid grid-cols-3 gap-2 pt-0.5">
+                        {job.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className="rounded-[10px] bg-white/[0.03] border border-white/[0.07] px-3 py-2 flex flex-col"
+                          >
+                            <span className="text-[18px] sm:text-[20px] font-bold leading-tight text-[#c5ff41] tabular-nums">
+                              {metric.value}
+                            </span>
+                            <span className="text-[11px] text-[#998f8f] leading-snug mt-0.5">
+                              {metric.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Summary & Highlights with inline metric highlights */}
                     <p className="text-[14px] min-[810px]:text-[15px] leading-[150%] text-[#998f8f]">
                       {job.description}
                     </p>
 
-                    <ul className="list-disc pl-4 space-y-1.5 text-[13px] min-[810px]:text-[14px] leading-[155%] text-[#998f8f]/90">
+                    <ul className="list-disc pl-4 space-y-1.5 text-[13px] min-[810px]:text-[14px] leading-[160%] text-[#998f8f]/90">
                       {job.highlights.map((item, idx) => (
-                        <li key={idx}>{item}</li>
+                        <li key={idx}>
+                          <HighlightedText text={item} />
+                        </li>
                       ))}
                     </ul>
 

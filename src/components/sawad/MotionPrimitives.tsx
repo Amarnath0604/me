@@ -1,51 +1,71 @@
 "use client";
 
-import React from "react";
-import { motion } from "motion/react";
-
-const FRAMER_EASE = [0.44, 0, 0.56, 1] as const;
+import React, { useEffect, useRef, useState } from "react";
 
 export function HeroAppear({
   children,
   delay = 0,
-  className,
+  className = "",
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0.001, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay, ease: FRAMER_EASE }}
-      className={className}
+    <div
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
+      className={`animate-in fade-in slide-in-from-top-4 duration-500 fill-mode-both ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
 export function SectionReveal({
   children,
-  className,
+  className = "",
   id,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
 }) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.95) {
+      setVisible(false);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.section
+    <section
+      ref={ref}
       id={id}
-      initial={{ opacity: 0.001, y: -20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.5, ease: FRAMER_EASE }}
-      className={className}
+      className={`transition-all duration-500 ease-[cubic-bezier(0.44,0,0.56,1)] ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+      } ${className}`}
     >
       {children}
-    </motion.section>
+    </section>
   );
 }
 

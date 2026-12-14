@@ -1,3 +1,5 @@
+import type { TechLogoKey } from "@/components/sawad/TechLogos";
+
 export interface SawadStat {
   value: string;
   line1: string;
@@ -20,10 +22,16 @@ export interface SawadProject {
   accent: "orange" | "lime";
 }
 
+export interface SawadExperienceMetric {
+  value: string;
+  label: string;
+}
+
 export interface SawadExperience {
   company: string;
   role: string;
   description: string;
+  metrics?: readonly SawadExperienceMetric[];
   highlights: readonly string[];
   technologies: readonly string[];
   period: string;
@@ -40,8 +48,7 @@ export interface SawadEducation {
 export interface SawadTool {
   name: string;
   category: string;
-  shortCode: string;
-  accent: string;
+  icon: TechLogoKey;
 }
 
 export interface SawadBlogPost {
@@ -58,14 +65,15 @@ export const SAWAD_DATA = {
     title: "Amanalingeswaran R — Frontend Developer",
     description:
       "Frontend Developer with 4.5+ years of experience developing scalable, responsive web applications using React.js, JavaScript & TypeScript.",
-    url: "https://amarnath-r.netlify.app",
+    url: "https://amarr.netlify.app",
     favicon: "https://framerusercontent.com/images/eVTjd4i7OQQ9C0ht13t6fN1Euo.png",
   },
   profile: {
     name: "Amanalingeswaran R",
     initials: "AR",
     bio: "Frontend Developer with 4.5+ years of experience building scalable React.js web apps.",
-    image: "",
+    image:
+      "https://raw.githubusercontent.com/Amarnath0604/portfolio-two/main/public/amarnath-pic.jpeg",
     email: "amarnathravi33@gmail.com",
     phone: "+91 6369422143",
     socials: [
@@ -158,6 +166,11 @@ export const SAWAD_DATA = {
         role: "Web Developer",
         description:
           "Developing and scaling telehealth web applications with React.js, TypeScript, REST APIs, and Amazon Chime SDK.",
+        metrics: [
+          { value: "30%", label: "Performance Boost" },
+          { value: "90+", label: "Lighthouse Score" },
+          { value: "25%", label: "Faster Delivery" },
+        ],
         highlights: [
           "Developed and enhanced telehealth applications using React.js, JavaScript, TypeScript, and REST APIs, delivering secure patient workflows, encounter summaries, SOAP notes, and provider-facing features.",
           "Led the migration of legacy JavaScript modules to React.js, building reusable components and custom hooks using component-based architecture and clean code principles.",
@@ -176,7 +189,7 @@ export const SAWAD_DATA = {
           "CI/CD",
         ],
         period: "Mar 2025 - Present",
-        href: "https://linkedin.com/in/amarnath9451/",
+        href: "https://www.humhealth.com/",
       },
       {
         company: "ZED Digital",
@@ -202,7 +215,7 @@ export const SAWAD_DATA = {
           "Netlify",
         ],
         period: "May 2022 - Mar 2025",
-        href: "https://linkedin.com/in/amarnath9451/",
+        href: "https://zed.digital/",
       },
       {
         company: "ZED Digital",
@@ -222,7 +235,7 @@ export const SAWAD_DATA = {
           "Performance Optimization",
         ],
         period: "Oct 2021 - Apr 2022",
-        href: "https://linkedin.com/in/amarnath9451/",
+        href: "https://zed.digital/",
       },
     ] satisfies readonly SawadExperience[],
   },
@@ -236,6 +249,18 @@ export const SAWAD_DATA = {
         period: "Aug 2018 - May 2022",
         score: "CGPA 7.8",
       },
+      {
+        degree: "Higher Secondary Education",
+        school: "Rajalakshmi Muthuswamy Matriculation Hr Sec School",
+        period: "June 2016 - April 2018",
+        score: "78.8%",
+      },
+      {
+        degree: "Secondary School Education",
+        school: "Akshaya Academy CBSE School, Oddanchatram",
+        period: "June 2015 - Mar 2016",
+        score: "9.4 CGPA",
+      },
     ] satisfies readonly SawadEducation[],
   },
   tools: {
@@ -245,74 +270,62 @@ export const SAWAD_DATA = {
       {
         name: "React.js",
         category: "Component Architecture & Hooks",
-        shortCode: "Re",
-        accent: "#61dafb",
+        icon: "react",
       },
       {
         name: "JavaScript (ES6+)",
         category: "Core Frontend Language",
-        shortCode: "JS",
-        accent: "#f7df1e",
+        icon: "javascript",
       },
       {
         name: "TypeScript",
         category: "Type-Safe Web Apps",
-        shortCode: "TS",
-        accent: "#3178c6",
+        icon: "typescript",
       },
       {
         name: "HTML5 & CSS3",
         category: "Accessible Responsive UI",
-        shortCode: "UI",
-        accent: "#f46c38",
+        icon: "htmlcss",
       },
       {
         name: "Redux & Context API",
         category: "Application State",
-        shortCode: "Rx",
-        accent: "#9f7aea",
+        icon: "redux",
       },
       {
         name: "REST APIs",
         category: "Backend Integration & CRUD",
-        shortCode: "API",
-        accent: "#c5ff41",
+        icon: "rest",
       },
       {
         name: "Amazon Chime SDK",
         category: "Real-Time Video Consults",
-        shortCode: "Ch",
-        accent: "#ff9900",
+        icon: "chime",
       },
       {
         name: "Performance & Lighthouse",
         category: "Code Splitting & Memoization",
-        shortCode: "90+",
-        accent: "#c5ff41",
+        icon: "lighthouse",
       },
       {
         name: "Git, GitHub & Bitbucket",
         category: "Version Control & Reviews",
-        shortCode: "Git",
-        accent: "#f05032",
+        icon: "git",
       },
       {
         name: "Jira & Postman",
         category: "Agile & API Workflows",
-        shortCode: "Pm",
-        accent: "#ff6c37",
+        icon: "jira",
       },
       {
         name: "CI/CD & npm",
         category: "Build & Release Automation",
-        shortCode: "CI",
-        accent: "#38bdf8",
+        icon: "cicd",
       },
       {
         name: "WordPress & PHP",
         category: "WooCommerce & Migrations",
-        shortCode: "WP",
-        accent: "#60a5fa",
+        icon: "wordpress",
       },
     ] satisfies readonly SawadTool[],
   },
@@ -364,7 +377,6 @@ export const SAWAD_DATA = {
   contact: {
     headingTop: "LET'S WORK",
     headingMuted: "TOGETHER",
-    budgets: ["Full-time Role", "Frontend Contract", "React Migration", "Performance Audit"],
   },
   footer: {
     name: "Amanalingeswaran R",

@@ -15,7 +15,7 @@ function AnimatedCounter({ value }: { value: string }) {
   const target = parseFloat(numericStr);
   const decimals = numericStr.includes(".") ? numericStr.split(".")[1].length : 0;
   const suffix = match?.[3] ?? "";
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
     let raf = 0;

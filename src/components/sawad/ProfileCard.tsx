@@ -1,11 +1,19 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { SAWAD_DATA } from "@/data/sawad";
-import { ProfileTopArcSvg, ProfileMiddleFlameArcSvg } from "./SawadIcons";
 import { HeroAppear } from "./MotionPrimitives";
 
 const SOCIAL_ICON_MAP = {
@@ -16,77 +24,130 @@ const SOCIAL_ICON_MAP = {
 } as const;
 
 export function ProfileCard() {
+  const [imgError, setImgError] = useState(false);
+  const letters = SAWAD_DATA.profile.name.split("");
+
   return (
     <HeroAppear
       delay={0}
-      className="z-10 w-full min-[1080px]:w-min min-[1080px]:sticky min-[1080px]:top-[40px] flex-none"
+      className="z-10 w-full min-[1080px]:w-[344px] min-[1080px]:sticky min-[1080px]:top-[40px] flex-none"
     >
-      <div className="relative w-full min-[1080px]:w-[344px] min-[810px]:h-[540px] min-[1080px]:h-[640px] bg-white rounded-[16px] px-[20px] py-[30px] flex flex-col items-center justify-start gap-[24px] overflow-hidden">
-        {/* Top-left dashed orange arc */}
-        <div className="pointer-events-none absolute -top-[37px] min-[810px]:-top-[34px] min-[1080px]:-top-[18px] left-0 min-[810px]:left-[171px] min-[1080px]:left-0 w-[194px] h-[100px] z-[1]">
-          <ProfileTopArcSvg className="w-full h-full" />
+      <div className="relative w-full rounded-[24px] bg-[#1c1917]/95 border border-white/10 shadow-2xl backdrop-blur-xl overflow-hidden">
+        {/* Layered blurred ambient header cover */}
+        <div className="relative h-[120px] w-full overflow-hidden bg-gradient-to-br from-[#2a1d17] via-[#1c1917] to-[#1e2318]">
+          <div className="pointer-events-none absolute -top-8 -left-8 w-40 h-40 rounded-full bg-[#f46c38]/30 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-10 -right-8 w-44 h-44 rounded-full bg-[#c5ff41]/20 blur-2xl" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1c1917] via-transparent to-transparent" />
+
+          {/* Availability pill */}
+          {/* <div className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/45 border border-white/10 backdrop-blur-md px-3 py-1 text-[11px] font-medium text-[#c5ff41]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#c5ff41] animate-pulse" />
+            Available
+          </div> */}
         </div>
 
-        {/* Portrait / Monogram Card */}
-        <div className="relative w-full max-w-[260px] min-[810px]:w-[240px] h-[210px] min-[810px]:h-[284px] rounded-[16px] overflow-hidden flex-none bg-[#151312] flex flex-col items-center justify-center">
-          {SAWAD_DATA.profile.image ? (
-            <img
-              src={SAWAD_DATA.profile.image}
-              alt={SAWAD_DATA.profile.name}
-              className="w-full h-full object-cover object-center"
-            />
-          ) : (
-            <div className="relative w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#231f1d] via-[#151312] to-[#1e1a18] select-none">
-              <div className="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[#f46c38]/20 blur-2xl" />
-              <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#c5ff41]/15 blur-2xl" />
-              <span className="relative text-[64px] font-bold tracking-[-0.04em] text-white leading-none">
-                {SAWAD_DATA.profile.initials}
-              </span>
-              <span className="relative mt-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-medium tracking-wider uppercase text-[#c5ff41]">
-                React.js • TS
-              </span>
-            </div>
-          )}
-        </div>
+        {/* Main Card Body */}
+        <div className="relative px-5 pb-6 -mt-14 flex flex-col items-center text-center">
+          {/* Avatar */}
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            transition={{ type: "spring", stiffness: 320, damping: 22 }}
+            className="relative w-[250px] h-[250px] rounded-[24px] overflow-hidden ring-4 ring-[#151312] border border-white/15 bg-[#151312] shadow-xl flex items-center justify-center"
+          >
+            {SAWAD_DATA.profile.image && !imgError ? (
+              <img
+                src={SAWAD_DATA.profile.image}
+                alt={SAWAD_DATA.profile.name}
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#26201d] to-[#151312]">
+                <span className="text-[36px] font-bold tracking-[-0.04em] text-white">
+                  {SAWAD_DATA.profile.initials}
+                </span>
+              </div>
+            )}
+          </motion.div>
 
-        {/* Bio & Social Links */}
-        <div className="relative w-full flex-1 flex flex-col items-center justify-start min-[810px]:justify-between gap-[16px] min-[810px]:gap-0 z-[2]">
-          <h2 className="w-full text-center text-[26px] min-[810px]:text-[28px] font-bold leading-[110%] tracking-[-0.03em] text-[#151312]">
-            {SAWAD_DATA.profile.name}
+          {/* Letter-by-letter motion-enhanced Name */}
+          <h2 className="mt-4 text-[22px] min-[810px]:text-[24px] font-bold leading-[120%] tracking-[-0.02em] text-white flex flex-wrap justify-center">
+            {letters.map((char, index) => (
+              <motion.span
+                key={`${char}-${index}`}
+                whileHover={{ y: -2, color: "#f46c38" }}
+                transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                style={{ animationDelay: `${index * 20}ms` }}
+                className="inline-block animate-in fade-in slide-in-from-bottom-1 duration-300 fill-mode-both cursor-default"
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
           </h2>
 
-          <div className="w-full flex flex-col items-center gap-[16px] min-[810px]:gap-[20px] min-[1080px]:gap-[30px]">
-            <p className="w-full max-w-[300px] text-center text-[16px] min-[810px]:text-[17px] font-medium leading-[120%] text-[#6a6b6e]">
-              {SAWAD_DATA.profile.bio}
-            </p>
-
-            <div className="w-full flex items-center justify-center gap-[16px]">
-              {SAWAD_DATA.profile.socials.map((social) => {
-                const Icon = SOCIAL_ICON_MAP[social.icon];
-                const isExternal = social.href.startsWith("http");
-                return (
-                  <motion.a
-                    key={social.name}
-                    href={social.href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    aria-label={social.name}
-                    whileHover={{ scale: 1.12, y: -2 }}
-                    whileTap={{ scale: 0.95 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                    className="p-[6px] rounded-[6px] text-[#f46c38] hover:bg-[#f46c38]/10 transition-colors"
-                  >
-                    <Icon className="w-[22px] h-[22px]" strokeWidth={2} />
-                  </motion.a>
-                );
-              })}
-            </div>
+          {/* Role & Location */}
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[13px]">
+            <span className="inline-flex items-center gap-1 text-[#998f8f]">
+              <MapPin className="w-3.5 h-3.5 text-[#c5ff41]" />
+              Chennai, India
+            </span>
           </div>
-        </div>
 
-        {/* Middle-left dashed arc + flame badge */}
-        <div className="pointer-events-none absolute top-[157px] -left-[165px] min-[810px]:top-[348px] min-[810px]:-left-[135px] w-[252px] h-[151px] min-[810px]:w-[270px] min-[810px]:h-[166px]">
-          <ProfileMiddleFlameArcSvg className="w-full h-full" />
+          {/* Two-column Resume & Email Me — Let's Connect bar (replacing Followers/Following) */}
+          <div className="mt-5 w-full grid grid-cols-2 rounded-[14px] bg-white/[0.03] border border-white/[0.08] divide-x divide-white/[0.08] overflow-hidden">
+          </div>
+
+          {/* Interactive CTA Buttons */}
+          <div className="mt-4 w-full flex items-center gap-2.5">
+            <motion.a
+              href={`mailto:${SAWAD_DATA.profile.email}`}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex-1 h-[40px] rounded-[10px] bg-[#f46c38] hover:bg-[#e25d2b] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+            >
+              <Mail className="w-4 h-4" />
+              Let&apos;s Connect
+            </motion.a>
+
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex-1"
+            >
+              <Link
+                href="https://amzn-amar-s3.s3.us-east-1.amazonaws.com/Amanalingeswaran+Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-[40px] rounded-[10px] bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 text-white text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                Resume
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#c5ff41]" />
+              </Link>
+            </motion.div>
+          </div>
+
+          {/* Social Icon Row */}
+          <div className="mt-5 pt-4 w-full border-t border-white/[0.08] flex items-center justify-center gap-3">
+            {SAWAD_DATA.profile.socials.map((social) => {
+              const Icon = SOCIAL_ICON_MAP[social.icon];
+              const isExternal = social.href.startsWith("http");
+              return (
+                <motion.a
+                  key={social.name}
+                  href={social.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  aria-label={social.name}
+                  whileHover={{ scale: 1.12, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  className="p-2 rounded-[10px] bg-white/[0.04] border border-white/[0.06] text-[#f46c38] hover:bg-[#f46c38]/15 hover:border-[#f46c38]/30 transition-colors"
+                >
+                  <Icon className="w-[18px] h-[18px]" strokeWidth={2} />
+                </motion.a>
+              );
+            })}
+          </div>
         </div>
       </div>
     </HeroAppear>
